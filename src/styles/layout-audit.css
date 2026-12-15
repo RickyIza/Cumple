@@ -1,0 +1,104 @@
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding-block-start: max(78px, calc(env(safe-area-inset-top) + 60px));
+  padding-block-end: max(66px, calc(env(safe-area-inset-bottom) + 46px));
+  padding-inline-start: max(20px, env(safe-area-inset-left));
+  padding-inline-end: max(20px, env(safe-area-inset-right));
+}
+
+.screen {
+  width: min(100%, 720px);
+  margin-block: auto;
+  margin-inline: auto;
+}
+
+.screen h1 {
+  max-width: 100%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.eyebrow {
+  margin-block-end: var(--space-4);
+}
+
+.subtle {
+  max-width: 100%;
+  text-wrap: pretty;
+}
+
+.primary-button {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+}
+
+.progress {
+  top: max(20px, calc(env(safe-area-inset-top) + 10px));
+}
+
+.music-button {
+  top: max(12px, calc(env(safe-area-inset-top) + 8px));
+  right: max(12px, calc(env(safe-area-inset-right) + 12px));
+  width: 46px;
+  height: 46px;
+}
+
+.footer {
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    align-items: flex-start;
+    padding-block-start: max(76px, calc(env(safe-area-inset-top) + 60px));
+    padding-block-end: max(66px, calc(env(safe-area-inset-bottom) + 46px));
+  }
+
+  .screen {
+    width: 100%;
+  }
+
+  .screen > h1 {
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.12;
+  }
+
+  .subtle {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: .17em;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .app-shell {
+    align-items: flex-start;
+    padding-block-start: max(58px, calc(env(safe-area-inset-top) + 42px));
+    padding-block-end: max(52px, calc(env(safe-area-inset-bottom) + 36px));
+  }
+
+  .progress {
+    top: max(10px, calc(env(safe-area-inset-top) + 5px));
+  }
+}

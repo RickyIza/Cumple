@@ -1,0 +1,103 @@
+.letter-panda-trigger {
+  position: relative;
+  display: flex;
+  width: clamp(130px, 15vw, 190px);
+  min-width: 130px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letter-panda-trigger:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 4px;
+}
+
+.letter-panda-art {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 12px #0008);
+}
+
+.letter-panda-ear {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: panda-ear-wiggle 6s ease-in-out infinite;
+}
+
+.letter-panda-ear-right {
+  animation-delay: .25s;
+}
+
+.letter-panda-trigger.is-offering .letter-panda-envelope {
+  transform: translateY(-5px) scale(1.08);
+}
+
+.letter-panda-envelope {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 450ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.letter-panda-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: panda-blink 5.8s linear infinite;
+}
+
+.letter-panda-blink-right {
+  animation-delay: .015s;
+}
+
+.letter-panda-hint {
+  margin-top: -3px;
+  color: #a1a1aa;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+@keyframes panda-ear-wiggle {
+  0%, 90%, 100% { transform: rotate(0); }
+  93% { transform: rotate(-5deg); }
+  96% { transform: rotate(4deg); }
+}
+
+@keyframes panda-blink {
+  0%, 45%, 48%, 82%, 85%, 100% { transform: scaleY(0); }
+  46.5%, 83.5% { transform: scaleY(1); }
+}
+
+@media (max-width: 600px) {
+  .letter-panda-trigger {
+    width: clamp(130px, 38vw, 170px);
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .letter-panda-trigger {
+    width: 136px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-panda-ear,
+  .letter-panda-blink {
+    animation: none;
+  }
+
+  .letter-panda-envelope {
+    transition: none;
+  }
+}

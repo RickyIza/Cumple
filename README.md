@@ -17,13 +17,23 @@ npm run dev
 Validar y generar la versión de producción:
 
 ```bash
+npm run lint
 npm run build
 npm run preview
 ```
 
+Pruebas de recorrido y responsive con Playwright/Chromium:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Las capturas de las secciones para cada viewport se guardan bajo `test-results/audit/` (carpeta ignorada por Git).
+
 ## Personalización
 
-Edita `src/config/birthday.ts` para cambiar nombre, apodo, edad, fecha, remitente, textos, carta, rutas y las 28 razones. La música está desactivada por defecto: coloca un MP3 en `public/audio/` y cambia `music.enabled` a `true` (con `src` apuntando al archivo). El control aparece solo cuando se habilita y nunca reproduce automáticamente.
+Edita `src/config/birthday.ts` para cambiar nombre, apodo, edad, fecha, remitente, textos, carta y deseos del jardín. La música está desactivada por defecto: coloca un MP3 en `public/audio/` y cambia `music.enabled` a `true` (con `src` apuntando al archivo). El control aparece solo cuando se habilita y nunca reproduce automáticamente.
 
 Las rutas de imágenes opcionales pueden agregarse en `photos` y guardar los archivos dentro de `public/images/`. El panda, el favicon (`public/images/panda.svg`) y la imagen de vista previa (`public/images/og-birthday.svg`) son recursos locales originales. La experiencia funciona completamente sin imágenes ni audio.
 

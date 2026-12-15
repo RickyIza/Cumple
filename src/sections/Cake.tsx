@@ -3,10 +3,18 @@ import { useState } from 'react'
 import { birthday } from '../config/birthday'
 import { Confetti } from '../components/Confetti'
 import { Panda } from '../components/Panda'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 export function Cake({ onNext }: { onNext: () => void }) {
   const [done, setDone] = useState(false)
-  return <motion.section className="screen cake-screen" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }}>
+  const reduceMotion = useReducedMotion()
+  return <motion.section
+    className="screen cake-screen"
+    initial={reduceMotion ? false : { opacity: 0, x: 24 }}
+    animate={{ opacity: 1, x: 0 }}
+    exit={reduceMotion ? undefined : { opacity: 0, x: -24 }}
+    transition={{ duration: reduceMotion ? 0 : 0.35 }}
+  >
     {done && <Confetti />}
     <p className="eyebrow">UN DESEO SOLO TUYO</p><h1>{birthday.cake.title}</h1><p className="subtle">{birthday.cake.subtitle}</p>
     <div className="cake-scene"><Panda className={`cake-panda ${done ? 'celebrate' : ''}`} /><div className={`cake-wrap ${done ? 'blown' : ''}`} aria-label="Pastel de cumpleaños con velas">

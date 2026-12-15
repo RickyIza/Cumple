@@ -5,7 +5,7 @@ import { MusicButton } from './components/MusicButton'
 import { Progress } from './components/Progress'
 import { Welcome } from './sections/Welcome'
 import { Cake } from './sections/Cake'
-import { Reasons } from './sections/Reasons'
+import { MagicGardenSection } from './sections/MagicGardenSection'
 import { Letter } from './sections/Letter'
 import { Gift } from './sections/Gift'
 
@@ -17,7 +17,7 @@ export default function App() {
     <AnimatePresence mode="wait">
       {step === 0 && <Welcome key="welcome" onNext={next} />}
       {step === 1 && <Cake key="cake" onNext={next} />}
-      {step === 2 && <Reasons key="reasons" onNext={next} />}
+      {step === 2 && <MagicGardenSection key="magic-garden" onNext={next} />}
       {step === 3 && <Letter key="letter" onNext={next} />}
       {step === 4 && <Gift key="gift" onRestart={() => setStep(0)} />}
     </AnimatePresence>
